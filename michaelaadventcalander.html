@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17131d">
+<title>24 Little Reasons — A Christmas Calendar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{--ink:#f8edf0;--muted:#c7b5c2;--wine:#7d263f;--rose:#d88b9f;--gold:#d7b879;--night:#17131d;--panel:#241b29;--line:#513345;--green:#526c5a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#43243a 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#283c37 0,transparent 35%),var(--night);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#fff 0.7px,transparent .7px);background-size:29px 29px}
+.wrap{max-width:1180px;margin:auto;padding:34px 22px 70px;position:relative}
+.hero{text-align:center;padding:42px 15px 30px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.28em;font-size:.68rem;font-weight:700}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(3rem,8vw,6.4rem);line-height:.9;margin:18px 0 14px;letter-spacing:-.035em}
+h1 em{color:var(--rose);font-style:italic}.subtitle{max-width:590px;margin:0 auto;color:var(--muted);line-height:1.7;font-size:.98rem}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:24px 0 0;font-size:1.1rem}
+.progress-wrap{max-width:540px;margin:28px auto 0;text-align:left}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-bottom:8px}.progress{height:5px;background:#493443;border-radius:10px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .4s}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:15px 0 18px}.intro h2{font:500 1.8rem 'Cormorant Garamond',serif;margin:0}.intro p{color:var(--muted);font-size:.8rem;margin:4px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.tag{font-size:.65rem;border:1px solid var(--line);padding:6px 9px;border-radius:30px;color:#e7cbd5;background:#ffffff08}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.day{position:relative;min-height:150px;border:1px solid #674153;border-radius:15px;background:linear-gradient(145deg,#392637,#211a28 75%);padding:14px;cursor:pointer;text-align:left;color:var(--ink);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;justify-content:space-between}
+.day:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 28px #0005}.day:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.day:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #ffffff12;border-radius:50%;right:-35px;top:-35px;box-shadow:0 0 0 10px #ffffff05,0 0 0 20px #ffffff03}
+.day .num{font:600 2.3rem 'Cormorant Garamond',serif;color:var(--gold);line-height:1}.day .symbol{font-size:1.45rem;align-self:flex-end;opacity:.95}.day .name{font:600 .85rem 'DM Sans',sans-serif;margin-top:12px}.day .hint{color:#c9b3c1;font-size:.67rem;margin-top:4px}.day.opened{background:linear-gradient(145deg,#304239,#202b27);border-color:#718a72}.day.opened .num{color:#c3d0ae}.day.opened:before{content:"✓";position:absolute;right:13px;top:12px;color:#d5e4c5;font-weight:700;font-size:.8rem}
+.day.special{background:linear-gradient(145deg,#54283c,#2a1c2a);border-color:#a65b73}.day.special .num{color:#f0b4c2}
+.footer-note{text-align:center;color:#9e8998;font-size:.72rem;margin:28px auto 0;line-height:1.7}
+.overlay{position:fixed;inset:0;background:#09070bd9;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}
+.modal{width:min(680px,100%);max-height:90vh;overflow:auto;border:1px solid #795064;border-radius:22px;background:linear-gradient(155deg,#302333,#1d1923 75%);box-shadow:0 25px 90px #0009;position:relative}
+.modal-top{padding:27px 30px 20px;background:linear-gradient(120deg,#542a40,#2b2731);border-bottom:1px solid #674153}
+.close{position:absolute;right:17px;top:16px;border:1px solid #ffffff40;background:#ffffff12;color:white;border-radius:50%;width:35px;height:35px;font-size:1.1rem;cursor:pointer}
+.modal-kicker{color:var(--gold);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}.modal h2{font:500 2.6rem 'Cormorant Garamond',serif;margin:8px 0 4px}.modal-sub{color:#d8c2cf;font-size:.85rem}
+.items{padding:22px 30px 28px;display:grid;gap:13px}
+.item{border:1px solid #4e3a4c;background:#ffffff06;border-radius:14px;padding:16px 17px}.item-head{display:flex;gap:10px;align-items:center;color:var(--gold);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.item h3{font:600 1.35rem 'Cormorant Garamond',serif;margin:8px 0 6px}.item p{color:#e0d1da;line-height:1.65;font-size:.87rem;margin:0;white-space:pre-line}.item a{display:inline-block;color:#f1c1cd;margin-top:10px;font-size:.8rem;text-decoration:none;border-bottom:1px solid #d88b9f;padding-bottom:2px}.item a:hover{color:white}
+.poem{font:italic 1.08rem/1.75 'Cormorant Garamond',serif!important;color:#f2dce5!important}
+.modal-bottom{padding:0 30px 25px;display:flex;justify-content:space-between;align-items:center;gap:10px}.mark{border:1px solid #8a5d70;background:#7d263f;color:#fff1f4;border-radius:30px;padding:10px 15px;cursor:pointer;font:600 .78rem 'DM Sans'}.mark.done{background:#34493b;border-color:#789078}.nav{display:flex;gap:7px}.nav button{border:1px solid #5d4557;background:#ffffff08;color:#e8d6df;border-radius:30px;padding:9px 12px;cursor:pointer}
+.secret{color:#c7b5c2;font-size:.7rem;text-align:center;padding:0 30px 20px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.day{min-height:135px}}
+@media(max-width:560px){.wrap{padding:16px 13px 45px}.hero{padding:35px 8px 24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.day{min-height:122px;padding:11px}.day .num{font-size:1.9rem}.day .name{font-size:.75rem}.day .hint{font-size:.61rem}.intro{display:block}.legend{justify-content:flex-start;margin-top:12px}.modal-top{padding:24px 22px 17px}.items{padding:17px 18px}.modal-bottom{padding:0 18px 20px}.secret{padding:0 18px 18px}}
+
+/* Christmas-house redesign */
+:root{--ink:#713b2e;--muted:#815c50;--wine:#8f2631;--rose:#c56b59;--gold:#d59a42;--night:#f5eee0;--panel:#fff8e9;--line:#d9b98b;--green:#315d43}
+body{background:#eee4d4;color:var(--ink);font-family:'Mountains of Christmas',Georgia,serif}
+body:before{opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px}
+.wrap{max-width:1080px;padding:32px 20px 60px}
+.house-shell{position:relative;max-width:970px;margin:0 auto;background:#8e2631;border:10px solid #6c9a55;box-shadow:0 18px 45px #53392d35;padding:0 34px 34px;overflow:hidden}
+.roof{height:145px;margin:0 -34px 0;position:relative;overflow:hidden;background:repeating-linear-gradient(168deg,#a9b9d0 0 17px,#8fa4c1 18px 20px,#bac7d8 21px 23px);border-bottom:12px solid #fff8e9}
+.roof:before{content:"";position:absolute;left:-2%;right:-2%;bottom:-2px;height:34px;background:#fff8e9;clip-path:polygon(0 45%,5% 58%,10% 35%,16% 65%,22% 40%,28% 70%,34% 38%,40% 62%,47% 35%,53% 68%,60% 40%,67% 62%,73% 35%,80% 66%,87% 38%,93% 61%,100% 40%,100% 100%,0 100%)}
+.roof:after{content:"";position:absolute;left:8%;right:8%;top:24px;height:55px;border-top:3px solid #314c3d;border-radius:50%;transform:rotate(4deg);background:radial-gradient(circle at 8% 18%,#f4d36f 0 4px,transparent 5px),radial-gradient(circle at 20% 62%,#d85b43 0 4px,transparent 5px),radial-gradient(circle at 34% 24%,#e8e5cf 0 4px,transparent 5px),radial-gradient(circle at 50% 70%,#f4d36f 0 4px,transparent 5px),radial-gradient(circle at 67% 26%,#d85b43 0 4px,transparent 5px),radial-gradient(circle at 83% 64%,#dce7c9 0 4px,transparent 5px),radial-gradient(circle at 96% 18%,#f4d36f 0 4px,transparent 5px)}
+.hero{text-align:center;padding:24px 15px 12px;position:relative}
+.eyebrow{color:#f1d28e;letter-spacing:.24em;font-size:.7rem}
+h1{font-family:'Mountains of Christmas',Georgia,serif;font-size:clamp(2.6rem,6vw,5rem);line-height:.94;color:#fff4df;text-shadow:0 2px 0 #65202b;letter-spacing:0;margin:14px 0}
+h1 em{color:#f4ce83;font-style:italic}
+.subtitle{color:#f5dfc6;max-width:610px;font-family:Georgia,serif;font-size:1rem;line-height:1.55}
+.hero-rule{color:#f2d18b;margin:15px 0 0}
+.progress-wrap{max-width:430px;margin:18px auto 4px}
+.progress-meta{color:#f4dfc6;font-family:Arial,sans-serif;font-size:.72rem}
+.progress{height:7px;background:#68232d;border:1px solid #c27a65;border-radius:0}
+.progress>div{background:linear-gradient(90deg,#e2b65e,#f7df9f)}
+.intro{display:block;text-align:center;margin:20px 0 13px}
+.intro h2{font:600 1.9rem Georgia,serif;color:#f8e5c6;margin:0}
+.intro p{color:#f0d3b8;font: .8rem Arial,sans-serif}
+.legend{justify-content:center;margin-top:12px}
+.tag{border:1px solid #d7a36e;border-radius:2px;color:#f9e8c9;background:#70232e;font-family:Arial,sans-serif}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:17px 14px;padding:18px 5px 10px;position:relative}
+.grid:before{content:"";position:absolute;left:4%;right:4%;top:4px;height:17px;border-top:4px solid #244d38;border-radius:50%;pointer-events:none;opacity:.9}
+.day{min-height:154px;border:5px solid #f4e6c9;border-radius:3px;background:linear-gradient(90deg,#f5e8ce,#fff8e9 48%,#ead9b8);padding:11px 9px 9px;color:#81503b;box-shadow:inset 0 0 0 1px #d4b98d,0 4px 0 #64202a;transition:transform .18s,box-shadow .18s;position:relative;overflow:visible}
+.day:after{content:"";position:absolute;inset:5px;border:1px solid #d8c19b;border-radius:1px;right:5px;top:5px;width:auto;height:auto;box-shadow:none;pointer-events:none}
+.day:before{content:"";position:absolute;left:-5px;right:-5px;top:-9px;height:13px;background:#fff8e9;clip-path:polygon(0 40%,8% 0,16% 40%,24% 5%,32% 40%,40% 0,48% 40%,56% 5%,64% 40%,72% 0,80% 40%,88% 5%,100% 40%,100% 100%,0 100%);z-index:1}
+.day:hover{transform:translateY(-4px);border-color:#fff8e9;box-shadow:0 8px 0 #64202a,0 12px 20px #401b1b55}
+.day .num{font:italic 2.25rem Georgia,serif;color:#c27a43;line-height:1;z-index:2}
+.day .symbol{width:42px;height:42px;object-fit:contain;align-self:flex-end;opacity:.98;z-index:2;filter:drop-shadow(0 2px 1px #7a4a3533)}
+.day .name{font:600 .78rem Georgia,serif;margin-top:10px;color:#713c32;z-index:2;position:relative}
+.day .hint{color:#986f58;font: .62rem Arial,sans-serif;margin-top:3px;z-index:2;position:relative}
+.day.opened{background:linear-gradient(90deg,#e1e8d3,#f5f3df);border-color:#f4e6c9}
+.day.opened .num{color:#66805b}
+.day.opened:before{content:"✓";clip-path:none;background:#315d43;color:#fff8e9;left:auto;right:-8px;top:-9px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font:700 13px Arial;z-index:3}
+.day.special{background:linear-gradient(90deg,#f4e2bf,#fff4df);border-color:#f4e6c9}
+.day.special .num{color:#b54d3d}
+.footer-note{color:#f1d8bd;font: .72rem/1.7 Arial,sans-serif;padding:12px 10px 0}
+.overlay{background:#281b19d9;backdrop-filter:blur(5px)}
+.modal{border:5px solid #6c9a55;border-radius:3px;background:#fff8e9;box-shadow:0 25px 90px #0008}
+.modal-top{padding:27px 30px 20px;background:#8e2631;border-bottom:7px solid #315d43}
+.close{border:1px solid #f0d5aa;background:#6f202b;color:#fff8e9;border-radius:2px}
+.modal-kicker{color:#f2d18b;font-family:Arial,sans-serif}
+.modal h2{font:500 2.5rem 'Mountains of Christmas',Georgia,serif;color:#fff1d7}
+.modal-sub{color:#f2d7bc;font-family:Arial,sans-serif}
+.items{padding:22px 30px 28px}
+.item{border:1px solid #ddc69f;background:#fffdf6;border-radius:2px;padding:16px 17px;box-shadow:0 2px 0 #eee0c6}
+.item-head{color:#8b3c37;font-family:Arial,sans-serif}
+.item h3{font:600 1.4rem Georgia,serif;color:#754235}
+.item p{color:#654a3d;font-family:Georgia,serif}
+.item a{color:#a23c3b;border-bottom-color:#c67a5b;font-family:Arial,sans-serif}
+.poem{color:#8b4546!important}
+.modal-bottom{padding:0 30px 25px}
+.mark{border:1px solid #8c3b3a;background:#8e2631;color:#fff5e1;border-radius:2px;font-family:Arial,sans-serif}
+.mark.done{background:#315d43;border-color:#315d43}
+.nav button{border:1px solid #d4b98d;background:#fffdf6;color:#754235;border-radius:2px}
+.secret{color:#8c6a55;font-family:Arial,sans-serif}
+@media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.day{min-height:140px}}
+@media(max-width:560px){
+ .wrap{padding:14px 8px 35px}.house-shell{border-width:6px;padding:0 13px 20px}
+ .roof{height:100px;margin:0 -13px}
+ .hero{padding:18px 5px 8px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 9px;padding:16px 0 5px}
+ .day{min-height:126px;padding:9px 7px 7px;border-width:4px}
+ .day .num{font-size:1.8rem}.day .name{font-size:.69rem}.day .hint{font-size:.56rem}
+ .intro h2{font-size:1.6rem}
+ .modal-top{padding:23px 20px 16px}.items{padding:16px 15px}.modal-bottom{padding:0 15px 18px}.secret{padding:0 15px 16px}
+}
+
+
+/* Layout refinement: traditional 4 x 6 advent windows */
+.house-shell{max-width:900px;padding-left:30px;padding-right:30px}
+.grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  max-width:790px;
+  margin:0 auto;
+  padding:18px 0 12px;
+}
+.grid:before{display:none}
+.day{
+  aspect-ratio:1/1;
+  min-height:0;
+  height:auto;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-width:5px;
+  position:relative;
+}
+.day .num{
+  display:block;
+  position:relative;
+  z-index:2;
+  font-family:'Mountains of Christmas','IM Fell English',Georgia,serif;
+  font-size:clamp(2.4rem,5vw,4rem);
+  line-height:1;
+  color:#a64b3e;
+  text-shadow:0 1px 0 #fff9e9;
+}
+.day .symbol,.day .name,.day .hint{display:none!important}
+.day.opened .num{color:#58744f}
+.day.special .num{color:#a13d36}
+.day:after{inset:6px;border:1px solid #d8c19b;pointer-events:none}
+.day:before{top:-9px}
+.modal-top{text-align:center}
+.modal-kicker{letter-spacing:.16em}
+.modal h2{font-family:'IM Fell English','Mountains of Christmas',Georgia,serif;font-size:clamp(2.2rem,6vw,3rem)}
+.modal-sub{font-family:'Cormorant Garamond',Georgia,serif;font-size:1rem}
+.items{padding-top:22px}
+.item{max-width:560px;margin:0 auto;text-align:center}
+.item-head,.item h3{display:none}
+.item p{font-size:1.04rem;line-height:1.75}
+.item a{margin-top:14px}
+@media(max-width:560px){
+ .house-shell{padding-left:12px;padding-right:12px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:14px 0 7px}
+ .day{aspect-ratio:1/1;min-height:0;border-width:3px}
+ .day .num{font-size:clamp(1.8rem,8vw,2.7rem)}
+ .day:after{inset:4px}
+ .day:before{height:10px;top:-7px}
+}
+
+
+.song-player{
+  width:min(100%,560px);margin:12px auto 4px;padding:13px 16px 12px;
+  background:#111;border:1px solid #292929;border-radius:4px;color:#f5f5f5;
+  font-family:Arial,sans-serif;box-shadow:0 5px 16px #25120f24;
+}
+.song-controls{display:flex;align-items:center;justify-content:center;gap:22px;height:34px}
+.song-controls .minor{font-size:16px;color:#c7c7c7;line-height:1}
+.song-controls .play{
+  width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:#111;
+  display:grid;place-items:center;text-decoration:none;font-size:15px;font-weight:bold;
+  padding-left:2px;transition:transform .15s,background .15s
+}
+.song-controls .play:hover{transform:scale(1.08);background:#f2d89a}
+.song-progress{display:flex;align-items:center;gap:8px;margin-top:9px;font:10px Arial,sans-serif;color:#ddd}
+.song-progress .track{height:4px;flex:1;background:#555;border-radius:8px;overflow:hidden}
+.song-progress .track span{display:block;width:0;height:100%;background:#fff;border-radius:8px}
+.song-player .listen-note{text-align:center;color:#aaa;font:10px Arial,sans-serif;margin-top:7px}
+
+
+.song-cover-wrap{display:flex;justify-content:center;margin:18px auto 16px}
+.song-cover{display:block;width:clamp(112px,32vw,184px);aspect-ratio:1/1;object-fit:cover;
+  border:5px solid #f4e4c6;box-shadow:0 7px 20px #25120f35,0 0 0 1px #a77b4d;border-radius:2px}
+.song-player{margin-top:0}
+
+
+.gift-reveal-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px auto 8px}
+.gift-button{position:relative;width:142px;height:126px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 8px 8px #24120f35);transition:transform .2s}
+.gift-button:hover{transform:translateY(-4px) scale(1.03)}
+.gift-box{position:absolute;left:14px;right:14px;bottom:4px;height:82px;background:linear-gradient(100deg,#9b3438,#b94d48 48%,#8c2933);border:3px solid #e4c58c;border-radius:5px}
+.gift-lid{position:absolute;left:7px;right:7px;top:29px;height:23px;background:linear-gradient(100deg,#b94d48,#8c2933);border:3px solid #e4c58c;border-radius:5px;z-index:2}
+.gift-ribbon-v{position:absolute;left:61px;top:29px;width:20px;height:96px;background:#d7b56d;border-left:2px solid #f4dfaa;border-right:2px solid #a77a3c;z-index:3}
+.gift-bow{position:absolute;left:42px;top:2px;width:58px;height:35px;z-index:4}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;width:29px;height:25px;border:7px solid #d7b56d;border-radius:70% 20% 70% 20%;top:3px}
+.gift-bow:before{left:0;transform:rotate(25deg)}.gift-bow:after{right:0;transform:scaleX(-1) rotate(25deg)}
+.gift-prompt{font-family:'IM Fell English',Georgia,serif;color:#754235;font-size:1.15rem}
+.gift-image{display:block;width:min(100%,430px);max-height:310px;object-fit:contain;margin:0 auto;border:5px solid #f4e4c6;box-shadow:0 7px 20px #25120f35}
+
+
+.modal-image-only{display:flex;justify-content:center;align-items:center;width:100%}
+.modal-image-only img{display:block;max-width:100%;max-height:62vh;object-fit:contain;margin:auto;border-radius:4px}
+.modal-sub-image{display:block;width:min(100%,220px);max-height:145px;object-fit:contain;margin:10px auto 0}
+.custom-gift-reveal{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:8px 4px 16px}
+.custom-gift-reveal .gift-copy-title{font-family:'Mountains of Christmas',Georgia,serif;font-size:1.8rem;color:#7d263f}
+.custom-gift-reveal .gift-copy-body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;line-height:1.45;color:#513345;max-width:440px}
+
+
+.modal-video{width:min(100%,520px);margin:0 auto;text-align:center}
+.modal-video iframe{display:block;width:100%;height:clamp(360px,68vh,650px);border:0;border-radius:10px;background:#17131d}
+.modal-video a{display:inline-block;margin-top:10px;color:#7d263f;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;text-decoration:underline}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="house-shell">
+  <div class="roof" aria-hidden="true"></div>
+  <header class="hero">
+    <h1>A little <em>Christmas</em><br>for us</h1>
+    <p class="subtitle">A little bit of our world, wrapped up for Christmas: dark songs, soft love notes, strange little creatures, films, fizzy drinks and dates still waiting to happen.</p>
+    <div class="hero-rule"><span>✦</span> ♡ <span>✦</span></div>
+  </header>
+  <main class="grid" id="calendar" aria-label="Advent calendar days"></main>
+</div>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="modal-top"><div class="modal-kicker" id="modalKicker">A little surprise</div><h2 id="modalTitle">Day one</h2><div class="modal-sub" id="modalSub"></div></div>
+    <div class="items" id="modalItems"></div>
+    <div class="secret" id="modalSecret">P.S. I hope this makes you smile.</div>
+    <div class="modal-bottom"><button class="mark" id="markDone">♡ Mark this day as opened</button><div class="nav"><button id="prev">←</button><button id="next">→</button></div></div>
+  </div>
+</div>
+<script>
+const days = [
+{title:"A little darkness",theme:"Type O Negative · gothic romance",icon:"music",hint:"A song for the shadows",items:[
+["♫","Today's song","**Love You to Death — Type O Negative**","https://open.spotify.com/track/58RDwkonFMOkoytBtIQetc?si=ecdca0b65e07415a"],
+["♡","A tiny poem","You are the candle in the haunted room,\nthe softest thing beneath a midnight moon.\nIf love is strange, then let it be —\nmy favourite kind of strange is you."],
+["☾","The little thought","If we were characters in a gothic romance, I’d still choose the version where we get a happy ending. Especially if there are bats."]]},
+{title:"Forks, Washington",theme:"Twilight · forever kind of love",icon:"holly",hint:"A little vampire energy",items:[
+["♫","Today's song","**Rosyln — Bon Iver**","https://open.spotify.com/track/4k7x3QKrc3h3U0Viqk0uop?si=f9d426b77b1541d8"],
+["♡","Bella-level devotion","I would cross a rainy town, a suspiciously dangerous forest, and several questionable plot decisions just to spend another day with you."],
+["✿","Date voucher","**Twilight movie night.** You pick the film, I bring snacks, blankets and my best attempt at not narrating every scene. Redeem whenever you like."]]},
+{title:"The long way home",theme:"Dire Straits · slow dancing",icon:"music",hint:"For a late-night drive",items:[
+["♫","Today's song","**Money For Nothing — Dire Straits**","https://open.spotify.com/track/3bBE6dotfVu7eUeMdDe74a?si=039b4a41ec8b4de0"],
+["♡","A note","I like the big moments with you, obviously. But I think my favourite ones are the ordinary bits — the talking, the laughing, and the time disappearing."],
+["✿","Date voucher","**Late-night drive.** A playlist, a drink stop, and absolutely no rush to get home. You control the music."]]},
+{title:"Tiny little monsters",theme:"Fugglers · cute chaos",icon:"bear",hint:"A creature has chosen you",items:[
+["☾","Fuggler appreciation","Today's official mission: find the most wonderfully cursed Fuggler. It must be a little ugly, a little adorable, and full of personality — basically a tiny gremlin soulmate."],
+["♡","Creature comforts","If you were a strange little creature, I'd keep you in my pocket and tell everyone you're very rare and extremely precious."],
+["✿","Voucher","**Fuggler browsing date.** We go looking for the weirdest one we can find. Bonus points if it has the most unsettling smile."]]},
+{title:"Love in the time of cats",theme:"Cats · soft paws",icon:"cat",hint:"A purr-fectly serious message",items:[
+["image","", "https://i.pinimg.com/1200x/28/1d/08/281d08219ca5d825ddb84a3a252e81d3.jpg"],
+["☾","Cat fact of the day","Cats slow-blink when they feel comfortable and safe. Consider this your reminder that you are my favourite place to feel at home."],
+["✿","Date voucher","**Cat café / cat-spotting date.** We find somewhere with cats, order something nice, and let the tiny overlords decide whether we're worthy."]]},
+{title:"Unknown pleasures",theme:"Joy Division · monochrome mood",icon:"music",hint:"A song and a little orbit",items:[
+["♫","Today's song","**Love Will Tear Us Apart — Joy Division**","https://open.spotify.com/track/2JO3HwMRPeya8bXbtbyPcf?si=6d6204c70fa14fde"],
+["♡","Orbit","Even on the busiest days, some part of my mind is quietly orbiting you. Like a little moon that forgot how to do anything else."],
+["☾","Tiny challenge","Make a dramatic black-and-white photo together. Serious faces encouraged. Looking like an album cover is mandatory."]]},
+{title:"A Smiths kind of day",theme:"The Smiths · indie hearts",icon:"holly",hint:"A little melodrama",items:[
+["♫","Today's song","**This Charming Man — The Smiths**","https://open.spotify.com/track/1FvDJ9KGxcqwv1utyPL3JZ?si=d47dc71cb39f4677"],
+["♡","A small confession","I could be having the most average day imaginable, then you message me and suddenly it has a plot."],
+["✿","Date voucher","**Indie record-store date.** Browse records, pick songs for each other, and explain our choices with completely unnecessary passion."]]},
+{title:"The little Italian-American intermission",theme:"The Sopranos · comfort TV",icon:"holly",hint:"Gabagool optional",items:[
+["text","Date-night voucher","A snug night in where we devour snacks and watch The Sopranos, gabagool!!"],
+["♡","A very serious promise","I promise to share the snacks, let you have the comfiest spot, and not act like Tony when someone changes the show."],
+["✿","Date voucher","**Sopranos night.** Italian dinner, cosy clothes, one or two episodes (or five — who's counting?)."]]},
+{title:"Soft static",theme:"Depeche Mode · synth & feeling",icon:"music",hint:"A little electronic romance",items:[
+["♫","Today's song","**Enjoy the Silence — Depeche Mode**","https://open.spotify.com/track/6WK9dVrRABMkUXFLNlgWFh?si=3eba9996c6b442af"],
+["♡","In the quiet","I don't need every moment to be exciting. Sitting beside you, doing nothing in particular, is already a pretty lovely plan."],
+["☾","Little ritual","Tonight, send each other one song that feels like the other person. No explanation required. Just listen."]]},
+{title:"Inca Kola sunshine",theme:"Inca Kola · golden hour",icon:"cola",hint:"A bright little treat",items:[
+["text","Inca Kola sunshine","Inca Kola yellow!!. Bright, godly , and pure bliss — oh how we love you, Inca Kola 🥺."],
+["♡","A sweet thought","If I could bottle the feeling of seeing you after missing you, it would probably be fizzy, golden, and impossible to keep still."],
+["✿","Date voucher","**Inca Kola taste test.** Find a bottle, grab our favourite snacks, and rate the whole experience like professional beverage judges."]]},
+{title:"The bear necessities",theme:"Build-A-Bear · make a memory",icon:"bear",hint:"A bear with a backstory",items:[
+["gift","A gift for you x","Build a bear date!","We go make a little bear together at build a bear :). He gets a cute backstory and a very important place in our lives."],
+["♡","A bear-sized promise","If we make a bear together, it is legally required to be loved, included in photos, and occasionally taken on adventures."],
+["☾","Name ideas","Sir Cuddlesworth · Pickles · Count Snuggleula · Mr. Bearington. You have full veto power."]]},
+{title:"The ouroboros",theme:"Ouroboros · endless beginnings",icon:"ouroboros",hint:"A symbol for always",items:[
+["image2","Ouroboros","https://i.pinimg.com/736x/96/9f/eb/969feba0096d93b86481361de0f8ca27.jpg","https://i.pinimg.com/736x/e9/d5/43/e9d54390ba9245f2b7ff01814a1f2762.jpg"],
+["☾","The symbol","The ouroboros — a serpent eating its own tail — is often used to represent cycles, renewal and eternity. A little reminder that every ending can become another beginning."],
+["♡","A poem for us","Round and round the seasons go,\nnew little things from seeds we sow.\nAnd if the world begins anew,\nI'd find my way right back to you."],
+["✿","Date voucher","**Our little tradition.** Pick one thing we love doing and make it our recurring date — a tiny circle of our own."]]},
+{title:"Skulls & sweet things",theme:"Skulls · spooky but soft",icon:"skull",hint:"Memento mori, but make it cute",items:[
+["tiktok","","https://www.tiktok.com/@fredslime81/video/7694272467593973006"],
+["♡","Dark little compliment","You're my favourite plot twist in a universe that is already pretty weird."],
+["✿","Date voucher","**Spooky little date.** Find a dark, cosy movie, make hot chocolate, and rate the monsters on cuteness."]]},
+{title:"A playlist for you",theme:"Mixed tapes · five tracks",icon:"music",hint:"A little musical love letter",items:[
+["♫","Today's song","**Surrender — Suicide**","https://open.spotify.com/track/784ypNcE0CXkfUxUiu0U9n?si=534da8f58cb84e34"],
+["♫","Track two","**Lovesong — The Cure**. For the soft, timeless bit.","https://open.spotify.com/search/The%20Cure%20Lovesong"],
+["♫","Track three","**Fade Into You — Mazzy Star**. For the dreamy hours.","https://open.spotify.com/search/Mazzy%20Star%20Fade%20Into%20You"],
+["♡","The point","Every song is a different little doorway into a feeling. Somehow, they all lead back to you."]]},
+{title:"A very small museum",theme:"Us · collected treasures",icon:"holly",hint:"Things worth keeping",items:[
+["image","","https://i.pinimg.com/736x/7a/75/09/7a75093e85075683d45a95dc519b5196.jpg"],
+["☾","Exhibit B","A random little thing that reminds me of you. It doesn't have to be expensive or impressive. It just has to make me think, 'she'd like this'."],
+["✿","Date voucher","**Thrift-store treasure hunt.** We each find the other a tiny gift with a strict budget. The more oddly specific, the better."]]},
+{title:"The midnight cinema",theme:"Twilight × spooky cinema",icon:"music",hint:"One blanket, two critics",items:[
+["text","Movie-night voucher","You choose the movie - Twilight, a horror film, or something nieither of us has seen! I bring the snacks, drinks, and warmth :)."],
+["♡","The best seat","My favourite cinema seat is whichever one is next to you. Even if you steal the armrest."],
+["☾","Double feature rules","One film chosen by you, one chosen by me. We rate the outfits, soundtrack, plot holes and overall kissability."]]},
+{title:"A little Italian feast",theme:"The Sopranos · food edition",icon:"holly",hint:"A date with extra parmesan",items:[
+["text","Vietnamese dinner date!","Vietnamese dinner date! Homemade or Restaurant. Dress up or stay cozy - the choice is yours, the important part is  eating together <3."],
+["☾","Menu suggestion","Starter: snacks while cooking. Main: something with too much cheese. Dessert: whatever looks best. The chef gets a kiss."],
+["♡","Kitchen note","Cooking with you would make even a slightly burnt dinner a good story. Though I will still defend my cooking abilities."]]},
+{title:"A pocket-sized love letter",theme:"Words · just because",icon:"holly",hint:"Open when you need a smile",items:[
+["♫","Today's song","**You Are the Right One — Sports**","https://open.spotify.com/track/3OthheWdXLZ94oBcecy81j?si=3366c0638342425e"],
+["☾","Three things","Your laugh. The way you get excited about things you love. The fact that I can miss you even when we've only just said goodbye."],
+["✿","Voucher","**A no-phones hour.** Just us, a drink, a walk or a cuddle, and properly paying attention to each other."]]},
+{title:"Creature feature",theme:"Cats × Fugglers × chaos",icon:"monster",hint:"An odd little double act",items:[
+["tiktok","","https://www.tiktok.com/@ruffgold/video/7710650976721489183?is_from_webapp=1&sender_device=pc&web_id=7691658000544843270"],
+["♡","Important question","If we had to adopt one strange little creature together, would you choose a suspiciously human-toothed monster or a cat with the energy of a retired detective?"],
+["✿","Date voucher","**Toy-shop adventure.** We go browse the weirdest plushies and pick our favourite little creature. No judgement."]]},
+{title:"A golden little afternoon",theme:"Inca Kola · sunshine date",icon:"holly",hint:"A date in bright colours",items:[
+["text","Staglands date voucher!","A date to staglands!!! Go see all the cute wildlife and feed them all. Take aesthetic photos and be swag with the piggies"],
+["♡","A thought","You make even grey days feel like there's a little sunshine hiding somewhere."],
+["☾","Photo challenge","Take three photos: something yellow, something beautiful, and one candid photo of us. Keep them as a tiny December time capsule."]]},
+{title:"The forever mixtape",theme:"Dire Straits × Depeche Mode",icon:"music",hint:"Songs to keep",items:[
+["♫","Today's song","**Master of None — Beach House**","https://open.spotify.com/track/3stWWPN41byqp8loPdy92u?si=6dabd2ca72cd49eb"],
+["♫","One more","**Somebody — Depeche Mode.** A tender, slightly wistful song for wanting someone close.","https://open.spotify.com/search/Depeche%20Mode%20Somebody"],
+["♡","Mixtape note","If I made a tape of every moment I wanted to remember, it would never fit on one side."]]},
+{title:"A promise in a circle",theme:"Ouroboros · always choosing you",icon:"ouroboros",hint:"The last loop before Christmas",items:[
+["imageTitle","Us","https://i.pinimg.com/736x/01/91/4f/01914fff49d454b23944eb4c0f13b712.jpg"],
+["☾","The ouroboros, again","A circle has no finish line. I like the idea of a love that keeps becoming something new while still feeling like home."],
+["✿","Voucher","**A day that's entirely ours.** You choose the pace: adventure, lazy morning, food, films, or absolutely nothing. I just want the day with you."]]},
+{title:"Christmas Eve eve",theme:"A little anticipation · Christmas",icon:"holly",hint:"One more sleep",items:[
+["♫","Today's song","**Last Christmas Pudding Mix — Wham!**","https://open.spotify.com/track/73OZT1XgLleDwperqGjWH4?si=324e7f1955f74c70"]]},
+{title:"Christmas Eve, my favourite person",theme:"All the little things · together",icon:"holly",hint:"One last door, and all my love",items:[
+["text","The eve of Christmas","And that's the countdown nearly done. 24 little doors, 24 days, a few songs, some cute gifts and dates, and a lot of ways of saying one thing, I love you Michaela.\n\nThank you for being my favorite person. My favourite person to talk to, spend time with, annoy, love, and miss. Heres to our first of many Christmases we get to make our own ❤️💚"],
+["♫","Our closing song","**There Is a Light That Never Goes Out — The Smiths.** One more time, for the road.","https://open.spotify.com/search/The%20Smiths%20There%20Is%20a%20Light%20That%20Never%20Goes%20Out"],
+["✿","The biggest voucher","**One whole day together, planned around you.** No expiry date. No limit on cuddles. Redeem whenever you want."],
+["☾","P.S.","The best present in this calendar was never behind a door. It was always you."]
+]}
+];
+
+days.forEach(day => { day.items = day.items.slice(0, 1); });
+
+const calendar=document.getElementById('calendar'), overlay=document.getElementById('overlay');
+let active=0;
+const opened=new Set(JSON.parse(localStorage.getItem('adventOpened2026')||'[]'));
+const icons=['holly','music','cat','skull','bear','ouroboros'];
+const iconPng = {"cat": "data:image/png;base64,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", "skull": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFbElEQVR4nO3dMbbcNBiG4S8ctsAGUmYLoaFIF5YQCjaQ9KnpYQMUZAmho6BJtkDJBlhEUgQfBh/LlmzZ1v/979NyZ0aW3qtR5g4zEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA2pO7B+Dmr3fff2q9zbNX71mHTpjIA/bEW4vI92HSGp0ZcQlx12OiKtwRcQlxr2NyVowU8hxhL2NSFhwJ+emLt823+fuPn/Y+HGHPMBkPWkPeE2+t1sgJ+wsmQW0hnxlxSUvc2cNOffFSfcx3hDxXG3bmqNNeeKSQ5wi7LN0FS3UxjxjyXE3Y2aJOdbHSdswRQp7bCjtT1F/dPYArOcYsbY975NfTe0vzm7u2qFFDXrK2W2fYqVPs0FliltavJ8NObR90ppgnmaO2DjpjzJOsUdueqUqL5h7yktK52vFMbblDO+9APTnOk13QmY8ZJZmOH3ZBl2SNeZLl+q2C5ty8rjQPTru0TdDEXMc9apugAckkaHbnNs67tEXQS4h5nev8hA/aYVcZSfT5DB/0EtfdpzfHeQod9NJu4rhIZ1qar8i7dOiggbmwQUfeRSKIOr9hg17CcWMfp3kLGXTU3SOaiPMcMuglTrvMHVzmzyZoQAoYdMSnwciizXe4oJe4PF3ezWEeLYIGJqGCjvb05yLSvIcKeonD0+RIos9n+KCBRwQNKwQNKwQNK2GC5r3P14n8HukwQQM1CBpWvr57AKP57vmPxf/258dfLxzJstHHdzeC1nokpZ+7Mp7RxzeS9EeO2lh63e6qx7lqfKNJHfTRRT87mtHHN6K0Qfda7LOiGX18o0oZdO9FznZ/I0sXdNYdNUvUqYLOfubNEHWqoOGPoGElTdC8bnzt49wlTNBLXxK59kXt2G9pXqN8SWeYoIEaBA0rBA0rBA0r4YPmH4Z9RZ/PUEEf+Zf2Ve8P3vs4I48vyiscUrCggS0WQUd/mhyFwzyGC3rkY8fR+x9xfJGOG1LAoI86K5pe9zv6+EZnE3TL02Xvxa25v99evul6fy1q7s/huCEFDbrH0+CVO+oU8x1RH7mfaMcNKWjQJa27jOOZd8/tXXZnKXDQvXaPs183nu/KLbt0y+P0ut0k4u4s8UEzkv6/+CN+MtHo4xtJyN/CRyN/KunabvzD7z9fNo41kd/7vCTskWPNCGfCraNF69HjDCPMU2/hjxzPXr1/csZnF1+x2Ecf44xnosi7s2Rw5JDKH8a9Z8F7hPzhl3+qf/bb198cfrye10nQgzgadc8d+eqgJ0evNXrMkukZutVdMe/5+TWOZ+JWNkGXdpetRXaLYO/1OuzOktGRY9Jy9Nha/Naz6ZFXLlpfxtszdveYJaMdekvLTvz0xdtLY95z+9Yxuj0TldgFvbbbPC5qaYFH+aNMrdJ4a65V8tqdJcOgpf2LtDfmXn8k2Xs/e8ftFrNk8IeVktIfXLI89Uq5duaJ5Q49aVm0u3fno/fXMn7XmCXDVzmW1PxpPNrZeUnNs49zzJL5Dj1xX8RaGeYhRdBSjsVck+X60wQt5VnUuUzXnSpoKdfiSvmuN13Q8EbQsELQsELQsELQsELQsELQsGL7brveHt8n0fq+j7tumxE7NKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQNKwQ9L+if8xu9PH3kjLoLJ8mlOU6H6UMuiTqLhd13GdIG/Ter4EbTYZvtmqR8qInWx+EPvL/lLr1i0fQSZ3xxfd3yxqzlPjIMXFbfLfraZU+aMknApfrOCL9BMxFPIIQ8n+YiIIIYRMyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVn0GY64p+H0N4sYAAAAASUVORK5CYII=", "ouroboros": "data:image/png;base64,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", "bear": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAHb0lEQVR4nO3dS5LVOBCF4UNH74QZrIBg1EupXkmtBJZSI4IVwIy10INqBS5fy5ZtPTKV/zflUpal47T8lgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsvRvdgDs+vf/w++g333/9dL2OLczcb64aXTIQR7wO1B2R+s1FI2sMyJqXAbojYr+ZblyLAVmzPkBXRO43k43qMSBrVgfoDPrNYKDPDMrz08fj33z9Ubxsa4NzBv32ykxDpLJBKRmM7P8tGCRLg1OKfvvDRCOk40G5MyAPf+tggKwMTgn67a3hDZD2B6XmgDz87Z0BsjA4R+i3R3+NXLg0blCO/v6IA6wz6LdtQ7em3Mq3HpDNZWaqzuiKs4V+yxtWoS0Nyt5yR1ecNfpt3/ApB1DTkEBbqzJHy7dSpem3Y2Yq9OhBSay0o5SV9lppR/dAW6l2Z41u9+jlX9W73SYqtJWtO7HWnhxr7bTQnq6B9lplklHtp9/KDa/QFrbqLVbblVht3+h2DQ80UBOBxlS6BXprHjV693Rkq32957P02zlUaEyFQGMqf49uwGyu7Fot3tHnFYG+oda8cOvvEPJrCPQFPQ5wvF9MGYU5NKZChc448xh/b6lt1k/fjUCgV+4G+UrIri6TYD/qeuBh+SLBlVCNerI6+38M92Wvg1wqtM6Fp1dolsspbd/z1x9mQj1K6EAXB8XQI05HbY4+DRk+5ZBsPX7/5jeGQ2G1/aNfa9D95P3oebTVIFxlbX1Gzp8lI4GW+nT64e7aUZDXLKzb6OosDbiwMuqSroUBb+mo/aPOq/ce7yHh6l2l9wbTe5C3jFhfC9VZGnTpO7eSLapItDBL++vVs49H7I2nvpcjYpiT3qG2YligW1fpyGFOeoTaUnWWDLzwvMV7jgnzWy36w+pLz4dPOfZW/tL9DIT5Qe1KbTXMkoEKndT4Vghh3ne3fzx8Y2V4hU6OOuP564/rt1kSZkn3phcewiwZqtDJ1e/t5TqcMD8q6Su+U1hRrefpCHNerbMclsIsGQ10cifYhPnYnVBbC3Ji+n7o1Gk8AW2H1SAnphu3VhpsqnO50iptPciJi0bmjL63ehaj72Guycxpu7OYhrTltX9dBtrSo1wzsPRZtrtMHxSeUTvM692whY2lZZuenz5OcReeu3lS6+ps8cmWXm2ydufcFS6nHGu9wlz6m5p6tsnCXuiuKQINJK4C3fI03am3J3Wq0iPaZOG7Mne4CjRwxE2gPVWJGXnpfzeB3jLDQYxFnvvVdaBrOjOII95AWvO3M3NxYcXL7u7OgZmHQH56/+G39XPSphuX9LwJqfQiRo8zHaXL6tkX1gPtokL3dBSinhdWLF61tI5AZ1ypxC/fvlxe3j+f/y3+LUHOM737kMbc81wS4jvhLVUS8hF9YXnaQYVe2QtzjxDnlpcLN99VeYtA/y8X5N4hztkLd/TvqiyFD7T1IG9JbSPYj0JfWNkK88u3L6bDvJRr6ww36l9lOtAtL6isB91TkNe22t4y1JYvdJkO9JYau9OtMM+gRai9TV/cBfquWcOc9KzUFoUK9OxhTiKHOuxZjl5h3jp/3GPZL9++nLr6OIswFXpZpXpd5csFau/falquZ5QqHSLQvQezNKy9K2iEUIcI9NKs8+acaOsbLtCtna26Eee5LU0f6N5zZ4sizaWnDzRiIdCYCoGu7Oy0Juo0qBUCjakQ6AZKqy7VuT53gfZylL53O6qnW1W99Hdi9mHHpMZDstFP3S3Pdd/pu8TyQ7LuKjSwJ1ygo12Zi7a+IQLt7amLViL0Q4hAS28HM0rVujN39sp8oLcOQGocec8e6hrr5+2AUHIQ6JrWVWrWUD+8ryNIdZaCBVqaP9SRwyw5DnTNl4vPEuqaYfZ2QSVxEegW87atUHsN9lbbW1Rm6/NnyUmgW9kadE/BzrU12jRjyfwWl4z6xrfFS+XZV+vyzW8/gZb6vPzc0vuhl/b2Gj36wEOYpcAvmsl5fvqYDfUyVFHe4O+Ni61uqfcnKqJ9Y8VzdZao0IfOfDyo9cEk1fiYmy0vaX1wWKrndwp78XwwmLir0N9//Xxn4YXbW2Gb8UuynsIsOazQkp0qPZMZqrPk9MJKrpO9Xq4dbZYwS04DLfnsbE+89q/bQOdQpc+Zrb9cB5qpxz0zTTUS14EG1twHmip9zYzVWZog0BKhPmvWMEuTBFoi1KVmDrM0UaD3EOpXEfphqkDvVZkIg7lnb/1nqc7SZIGWCPWWKGGWJgy0RKiXIoVZmjTQEqGW4oVZmjjQUuxQRwyzNHmgpZihjhpmyen90FccPRQww73URxvo7GGWAlTo5GgwvVdrwvwqxEoulTy+5alal2yIUcIsBQx04j3YBHlbuBVeKn3Y1lKwS6dGEcMsBQ90cuYp8hHhPjO/jxrkJPTKL115NYKVNzYl0cMsEegHd9/5cSXkd8+wEOQ/6IgMCy+zOUKQH9EhBSyFmxDvo3NOGBlsglyGTrqhZcAJ8DV0WmVXQk54AQAAAAAAAAAAAAAAAAAAAAAAAAAAAABz+A+3PgLwunZcUwAAAABJRU5ErkJggg==", "monster": "data:image/png;base64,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", "cola": "data:image/png;base64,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", "music": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEFUlEQVR4nO3cIZLcVhSG0TcpI3NvIjggwNgsK3CFmnotoaEpryDMOMDAOJsIN3VQxx25W6OeaUn3/joHucoe6Vbpq+c36jczBgAAAAAAAAAAAAAABPv9p5+/7j3DEi/2HoB6usR7iaBpHfDUw94DsK3nxvvu86fSzZQejufbYvWtFLktR5CkrcNTCboxAX9P0E2IdxlBFyTepxN0AQK+H0FvTLzrEvTKugV8/gqu2+xjCPquugVQ6f3xvQj6GQRcj6AXEm8Pgg5x1ICnBN2QeK8T9ELvPn962GPbId7bCHqGgPsR9I7Ee3+C3pCA1yfolYh3H4K+EwHX8MPeAyQQcx2CJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImigv9h6A9f39xy9fl/y7H3/982HtWdYm6EBLA37s6/767Z/7DLQhQYd4asRzXr9/9d+fu8RtDx1gjZinzuOuzArd2NKQ3378suh6H968nP37U9SVV2tBNzUX89KAH/u6a4G/fv+qbNS2HA1di/ntxy9PjvnW61Xdggi6mUsx3zvkpdevGLWgG7kW81Y6RC3oJvaOee6eW7xlWUrQDVSJee7eVaIWdEN7xlxphksEXdx05asU0nSWCqu0oIki6MIqrHi32ntmQTdSabtxUm2mQ3z0faTzwEcXGfSRzwMfXUzQzgMzRsge2nlgTlqv0M4DM9U26COeB/7w5mW5twqPLQJba7nlOMp54I5vXfaeuV3QzgMzp1XQe5862yPq6YpX6b/46Sx7r85jNAp675jn7rn1x70Voq4wwyUtgq4S89y914z60sq3Z1CX7l1hdR6jSdBTFb7T33qGKlFXjnmMBkE7D/zN3lFXj3mMBkHzf9eiXjPsa9evFvMYxYPe+2ztU2wx87WQ7h323PUqxjzGGCWHOqm83Ti31+urrT/6P6ka8xiNP/rmW1iPhX2vVbtyyCeltxwss0VoHWIewwod4zy4e+3ju0R8TtCBpiEe6UfQBH0ACaEu1WoPXfH8QMWZjqx00B1Xlo4zJykdNNyqfNDOA3OL8kFfUiHqCjPwvRZB733KbMm9rc41tAh6jDpRi7m2NkGPsX/UYq6v5cOY+zUGa+h2hPLI2j6QNX7RzNTc6i/mmlo/FOeBmYp4MFv9ZIuQ62v1TeE1zgNzEvmQjnwe+OgO8cCOdB4YAAAAAAAAAAAAAAAAAAAAAAAAAHiefwFBd6nFQf8yDgAAAABJRU5ErkJggg==", "holly": "data:image/png;base64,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"};
+
+function render(){
+ calendar.innerHTML='';
+ days.forEach((d,i)=>{
+  const b=document.createElement('button');b.className='day'+(opened.has(i)?' opened':'')+(i===23?' special':'');
+  const iconKey=d.icon||icons[i%icons.length];
+  const iconSrc=iconPng[iconKey]||iconPng.holly;
+  b.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><img class="symbol" src="${iconSrc}" alt=""><span><span class="name">${d.title}</span><span class="hint">${d.hint}</span></span>`;
+  b.addEventListener('click',()=>openDay(i));calendar.appendChild(b);
+ });
+ const n=opened.size,p=Math.round(n/24*100);
+ document.getElementById('progressText').textContent=`${n} of 24 little surprises opened`;
+ document.getElementById('progressPct').textContent=p+'%';
+ document.getElementById('progressBar').style.width=p+'%';
+}
+const spotifyCovers = {"58RDwkonFMOkoytBtIQetc": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026982d2fe63d40fe2f6eb4346", "4k7x3QKrc3h3U0Viqk0uop": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028cdc3315bbb5331eddf6a21d", "3bBE6dotfVu7eUeMdDe74a": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022b92686a4bdeda02d25460c4", "2JO3HwMRPeya8bXbtbyPcf": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f4bd5e92d66207ec37255902", "1FvDJ9KGxcqwv1utyPL3JZ": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0246b017e0c96e4186e82df085", "6WK9dVrRABMkUXFLNlgWFh": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020a7d45a345534966a4ad2c39", "784ypNcE0CXkfUxUiu0U9n": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029a5e8ddbcce49bcef6de4411", "3stWWPN41byqp8loPdy92u": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0269d8e3478a4964cf7219f3da", "3OthheWdXLZ94oBcecy81j": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0277fe956e1d7f14f7017afcbd", "73OZT1XgLleDwperqGjWH4": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f2d2adaa21ad616df6241e7d"};
+function openDay(i){
+ active=i;const d=days[i];const item=d.items[0];
+ const isSong=item[0]==='♫' && !!item[3];
+ const isGift=i===3 || i===10;
+ const isBuildBear=i===10;
+ const isImageOnly=i===4 || i===14;
+ const isTikTok=item[0]==='tiktok';
+ const isOuroboros=i===11;
+ const isInca=i===9;
+ const isDateNight=i===7;
+ const isImageTitle=item[0]==='imageTitle';
+ const isNoTitle=isTikTok || isImageOnly;
+ const isChristmasEve=i===23;
+ document.getElementById('modalKicker').textContent=`December ${i+1}`;
+ const title=document.getElementById('modalTitle');
+ const sub=document.getElementById('modalSub');
+ let songTitle='',songArtist='';
+ if(isSong){
+   const match=item[2].match(/\*\*(.*?)\s+[—–-]\s+(.*?)\*\*/);
+   if(match){songTitle=match[1].replace(/^.*?\b(?:Play|Put on)\s+/i,'').trim();songArtist=match[2].trim();}
+   else {songTitle=item[1];songArtist='';}
+ }
+ let displayTitle='';
+ if(isGift) displayTitle='A gift for you x';
+ else if(isSong) displayTitle="Today's song";
+ else if(isOuroboros) displayTitle='Ouroboros';
+ else if(isImageTitle) displayTitle=item[1];
+ else if(isChristmasEve) displayTitle='The eve of Christmas';
+ else if(isNoTitle) displayTitle='';
+ else displayTitle=item[1];
+ title.textContent=displayTitle;
+ title.style.display=displayTitle?'':'none';
+ sub.textContent=isSong?[songTitle,songArtist].filter(Boolean).join(' — '):(isOuroboros?'':d.title);
+ sub.style.display=(isGift||isImageOnly||isTikTok||isInca||isDateNight||isOuroboros||isImageTitle||isChristmasEve||[15,16,19].includes(i))?'none':'';
+ title.classList.toggle('song-heading',isSong);
+ sub.classList.toggle('song-details',isSong);
+ const holder=document.getElementById('modalItems');holder.innerHTML='';
+ if(isImageOnly || isImageTitle){
+   const box=document.createElement('div');box.className='modal-image-only';
+   const img=document.createElement('img');img.src=item[2];img.alt='';img.loading='lazy';
+   box.appendChild(img);holder.appendChild(box);
+ }else if(isTikTok){
+   const box=document.createElement('div');box.className='modal-video';
+   const frame=document.createElement('iframe');
+   const videoId=(item[2].match(/video\/(\d+)/)||[])[1];
+   frame.src=`https://www.tiktok.com/player/v1/${videoId}?music_info=1&description=1`;
+   frame.title='TikTok video preview';frame.allow='fullscreen; autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
+   box.appendChild(frame);holder.appendChild(box);
+ }else if(isOuroboros){
+   sub.style.display='';
+   const subImg=document.createElement('img');subImg.className='modal-sub-image';subImg.src=item[2];subImg.alt='Ouroboros reference image';subImg.loading='lazy';
+   sub.appendChild(subImg);
+   const box=document.createElement('div');box.className='modal-image-only';
+   const img=document.createElement('img');img.src=item[3];img.alt='Ouroboros artwork';img.loading='lazy';
+   box.appendChild(img);holder.appendChild(box);
+ }else if(isGift){
+   const wrap=document.createElement('div');wrap.className='gift-reveal-wrap';
+   const button=document.createElement('button');button.className='gift-button';button.type='button';
+   button.setAttribute('aria-label','Open your present');
+   button.innerHTML='<span class="gift-bow"></span><span class="gift-lid"></span><span class="gift-box"></span><span class="gift-ribbon-v"></span>';
+   const prompt=document.createElement('div');prompt.className='gift-prompt';prompt.textContent=isBuildBear?'Open your present…':'A little something for you…';
+   button.addEventListener('click',()=>{
+     wrap.innerHTML='';
+     if(isBuildBear){
+       const reveal=document.createElement('div');reveal.className='custom-gift-reveal';
+       const heading=document.createElement('div');heading.className='gift-copy-title';heading.textContent=item[2];
+       const body=document.createElement('div');body.className='gift-copy-body';body.textContent=item[3];
+       reveal.appendChild(heading);reveal.appendChild(body);wrap.appendChild(reveal);
+     }else{
+       const image=document.createElement('img');image.className='gift-image';
+       image.src='https://assets.kogan.com/images/ocarehealthbeaut/OCR-67732277690517/1-91d183bd9c-fuggler-baby-baddies-series-plush-bag-charm-blind-box.jpg?auto=webp&bg-color=fff&canvas=1200%2C800&dpr=1&enable=upscale&fit=bounds&height=800&quality=90&width=1200';
+       image.alt='Fuggler Baby Baddies Series plush bag charm blind box';
+       wrap.appendChild(image);
+     }
+   });
+   wrap.appendChild(button);wrap.appendChild(prompt);holder.appendChild(wrap);
+ }else if(isSong){
+   const trackId=(item[3].match(/track\/([A-Za-z0-9]+)/)||[])[1];
+   const coverUrl=spotifyCovers[trackId];
+   if(coverUrl){
+     const coverWrap=document.createElement('div');coverWrap.className='song-cover-wrap';
+     const cover=document.createElement('img');cover.className='song-cover';cover.src=coverUrl;
+     cover.alt=`Album artwork for ${songTitle} by ${songArtist}`;cover.loading='lazy';
+     coverWrap.appendChild(cover);holder.appendChild(coverWrap);
+   }
+   const bar=document.createElement('div');bar.className='song-player';
+   bar.innerHTML=`<div class="song-controls" aria-label="Song player">
+     <span class="minor" aria-hidden="true">⤨</span>
+     <span class="minor" aria-hidden="true">|◀</span>
+     <a class="play" href="${item[3]}" target="_blank" rel="noopener" aria-label="Open song in Spotify">▶</a>
+     <span class="minor" aria-hidden="true">▶|</span>
+     <span class="minor" aria-hidden="true">▢</span>
+   </div>
+   <div class="song-progress"><span>0:00</span><div class="track"><span></span></div><span>—:—</span></div>`;
+   holder.appendChild(bar);
+ }else{
+   const card=document.createElement('article');card.className='item';
+   const p=document.createElement('p');
+   p.className=(item[1].toLowerCase().includes('poem')||item[2].includes('\n'))?'poem':'';
+   p.textContent=item[2];
+   card.appendChild(p);
+   holder.appendChild(card);
+ }
+ document.getElementById('modalSecret').textContent='';
+ document.getElementById('modalSecret').style.display=(isImageOnly||isImageTitle)?'none':'';
+ const mark=document.getElementById('markDone');mark.style.display='';mark.classList.toggle('done',opened.has(i));mark.textContent=opened.has(i)?'✓ Day opened':'♡ Mark this day as opened';
+ document.getElementById('prev').style.display=i===0?'none':'';
+ document.getElementById('next').style.display=i===23?'none':'';
+ overlay.classList.add('show');document.body.style.overflow='hidden';
+}
+function close(){overlay.classList.remove('show');document.body.style.overflow=''}
+document.getElementById('close').onclick=close;
+overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+document.getElementById('markDone').onclick=()=>{opened.add(active);localStorage.setItem('adventOpened2026',JSON.stringify([...opened]));render();openDay(active)};
+document.getElementById('prev').onclick=()=>openDay((active+23)%24);
+document.getElementById('next').onclick=()=>openDay((active+1)%24);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(overlay.classList.contains('show')&&e.key==='ArrowRight')openDay((active+1)%24);if(overlay.classList.contains('show')&&e.key==='ArrowLeft')openDay((active+23)%24)});
+render();
+</script>
+</body>
+</html>
